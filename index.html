@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rabuu 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #fff1c1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .slide {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: fade 0.6s ease;
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  h1 {
+    color: #ff4d6d;
+  }
+
+  button {
+    padding: 10px 22px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    margin: 10px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background: #ccc;
+    position: absolute;
+  }
+
+  @keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+  <h1>✨ Destiny ✨</h1>
+  <p>You can’t escape destiny, Rabuu 😌💖</p>
+  <button onclick="nextSlide()">Next 🌸</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+  <h1>Hey Rabuu 🧸🌷</h1>
+  <p>
+    From random smiles to silent feelings…<br>
+    you became my favourite thought 💕
+  </p>
+  <button onclick="nextSlide()">Next 🧸</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+  <h1>Rabuu 💍</h1>
+  <p>
+    Will you be mine forever? 🌹<br>
+    (No escape option available 😈)
+  </p>
+  <button id="yes" onclick="finalSlide()">Yes 💖</button>
+  <button id="no">No 🙈</button>
+</div>
+
+<!-- FINAL SLIDE -->
+<div class="slide" id="slide4">
+  <h1>AWWWWW 🥹💖</h1>
+  <p>
+    🧸 Teddy hugs unlocked<br><br>
+    🌸 Flowers for you<br><br>
+    💕 Rabuu, you just made my heart melt<br><br>
+    Happy Propose Day 💍✨
+  </p>
+</div>
+
+<script>
+  let current = 1;
+
+  function nextSlide() {
+    document.getElementById("slide" + current).classList.remove("active");
+    current++;
+    document.getElementById("slide" + current).classList.add("active");
+  }
+
+  function finalSlide() {
+    document.getElementById("slide3").classList.remove("active");
+    document.getElementById("slide4").classList.add("active");
+  }
+
+  const noBtn = document.getElementById("no");
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+</script>
+
+</body>
+</html>
